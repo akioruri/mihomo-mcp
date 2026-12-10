@@ -1,0 +1,20 @@
+# 主配置
+mixed-port: 7890
+secret: controller-secret
+hosts:
+  # 媒体服务器
+  plex.example.com: '10.10.10.31'
+dns:
+  enable: true
+  use-hosts: true
+  nameserver-policy:
+    '+.example.com': https://dns.example.com/dns-query?token=hidden-token
+  fake-ip-filter:
+    - '*.lan'
+proxy-providers:
+  home:
+    type: http
+    url: https://provider.example.com/private-subscription
+rules:
+  - DOMAIN-SUFFIX,example.net,DIRECT # 保留规则注释
+  - MATCH,PROXY
