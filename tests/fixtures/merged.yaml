@@ -1,0 +1,24 @@
+# 合成配置
+defaults: &hosts-default
+  base.example.com: '192.0.2.1' # 继承的主机
+defaults-alias: *hosts-default
+hosts:
+  # 保留 Hosts 合并
+  <<: *hosts-default
+  local.example.com: 192.0.2.2
+fallback-hosts:
+  <<: *hosts-default
+dns-base: &dns-default
+  enable: true
+  enhanced-mode: fake-ip
+policy-base: &policy-default
+  '+.example.com': 192.0.2.3
+dns:
+  <<: *dns-default
+  fake-ip-filter-mode: rule
+  nameserver-policy:
+    <<: *policy-default
+  fake-ip-filter:
+    - MATCH,fake-ip # 保留过滤注释
+rules:
+  - MATCH,DIRECT # 保留规则注释
